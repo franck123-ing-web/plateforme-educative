@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant IA - Apprentissage Multidisciplinaire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 10px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            animation: gradientAnimation 15s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%); }
+            25% { background: linear-gradient(135deg, #B7F8DB 0%, #50A7C2 100%); }
+            50% { background: linear-gradient(135deg, #FF9A9E 0%, #FAD0C4 100%); }
+            75% { background: linear-gradient(135deg, #A1C4FD 0%, #C2E9FB 100%); }
+            100% { background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%); }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2em;
+            color: #2c3e50;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: #c0392b;
+            color: white;
+            padding: 15px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+
+        .chat-messages {
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 0;
+            font-size: 1em;
+        }
+
+        .chat-input button {
+            padding: 15px;
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .chat-input button:hover {
+            background-color: #e74c3c;
+        }
+
+        .chat-input input[type="file"] {
+            display: none;
+        }
+
+        .upload-label {
+            background-color: #c0392b;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .upload-label:hover {
+            background-color: #e74c3c;
+        }
+
+        .emoji-picker {
+            display: inline-block;
+            padding: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .emoji-picker span {
+            font-size: 1.5em;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .emoji-list {
+            display: none;
+            position: absolute;
+            bottom: 50px;
+            left: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .emoji-list span {
+            display: inline-block;
+            padding: 5px;
+        }
+
+        .voice-button {
+            background-color: #c0392b;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .voice-button:hover {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Votre Assistant IA</h1>
+        <p>Commencez à communiquer avec votre assistant IA ci-dessous.</p>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                Chat avec Assistant IA
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will appear here -->
+            </div>
+            <div class="chat-input">
+                <label for="file-upload" class="upload-label">📎</label>
+                <input type="file" id="file-upload" name="file-upload">
+                <input type="text" id="chat-input" placeholder="Écrivez un message...">
+                <button onclick="sendMessage()">Envoyer</button>
+                <div class="emoji-picker" id="emoji-picker">
+                    <span>😊</span>
+                    <div class="emoji-list" id="emoji-list">
+                        <span onclick="addEmoji('😊')">😊</span>
+                        <span onclick="addEmoji('😂')">😂</span>
+                        <span onclick="addEmoji('❤️')">❤️</span>
+                        <span onclick="addEmoji('👍')">👍</span>
+                        <span onclick="addEmoji('😢')">😢</span>
+                        <span onclick="addEmoji('👌')">👌</span>
+                        <span onclick="addEmoji('🎉')">🎉</span>
+                        <span onclick="addEmoji('😎')">😎</span>
+                        <span onclick="addEmoji('😇')">😇</span>
+                        <span onclick="addEmoji('😭')">😭</span>
+                        <span onclick="addEmoji('🎂')">🎂</span>
+                        <span onclick="addEmoji('🌟')">🌟</span>
+                        <span onclick="addEmoji('💡')">💡</span>
+                        <span onclick="addEmoji('🔥')">🔥</span>
+                    </div>
+                </div>
+                <div class="voice-button" onclick="startVoiceRecognition()">🎤</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (message) {
+                const chatMessages = document.getElementById('chat-messages');
+                const userMessage = document.createElement('div');
+                userMessage.textContent = `Vous: ${message}`;
+                userMessage.style.textAlign = 'right';
+                userMessage.style.margin = '10px 0';
+                chatMessages.appendChild(userMessage);
+
+                // Clear input
+                input.value = '';
+
+                // Send message to the server and get response
+                const response = await getAIResponse(message);
+
+                const aiMessage = document.createElement('div');
+                aiMessage.textContent = `Assistant IA: ${response}`;
+                aiMessage.style.textAlign = 'left';
+                aiMessage.style.margin = '10px 0';
+                aiMessage.style.color = '#c0392b';
+                chatMessages.appendChild(aiMessage);
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        async function getAIResponse(message) {
+            try {
+                // Récupère la clé depuis un serveur ou variable d'environnement
+                const OPENAI_API_KEY = process.env.OPENAI_API_KEY || '';
+
+                const response = await axios.post('https://api.openai.com/v1/engines/davinci-codex/completions', {
+                    prompt: message,
+                    max_tokens: 150
+                }, {
+                    headers: {
+                        Authorization: `Bearer ${OPENAI_API_KEY}`
+                    }
+                });
+                return response.data.choices[0].text;
+            } catch (error) {
+                console.error('Error:', error);
+                return 'Désolé, une erreur est survenue.';
+            }
+        }
+
+        function addEmoji(emoji) {
+            const input = document.getElementById('chat-input');
+            input.value += emoji;
+        }
+
+        document.getElementById('chat-input').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        document.getElementById('file-upload').addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const chatMessages = document.getElementById('chat-messages');
+                const fileMessage = document.createElement('div');
+                fileMessage.textContent = `Vous avez envoyé un fichier: ${file.name}`;
+                fileMessage.style.textAlign = 'right';
+                fileMessage.style.margin = '10px 0';
+                chatMessages.appendChild(fileMessage);
+            }
+        });
+
+        let recognition;
+        let isRecognizing = false;
+
+        function startVoiceRecognition() {
+            if (!isRecognizing) {
+                recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+                recognition.lang = 'fr-FR';
+                recognition.continuous = true;
+                recognition.interimResults = true;
+
+                recognition.onstart = function() { isRecognizing = true; };
+                recognition.onresult = function(event) {
+                    const transcript = event.results[event.resultIndex][0].transcript;
+                    document.getElementById('chat-input').value = transcript;
+                };
+                recognition.onerror = function(event) { console.error('Erreur de reconnaissance vocale:', event.error); };
+                recognition.onend = function() { isRecognizing = false; };
+
+                recognition.start();
+            }
+        }
+
+        document.getElementById('emoji-picker').addEventListener('click', function() {
+            const emojiList = document.getElementById('emoji-list');
+            emojiList.style.display = (emojiList.style.display === 'block') ? 'none' : 'block';
+        });
+    </script>
+</body>
+</html>
